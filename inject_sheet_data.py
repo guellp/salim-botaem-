@@ -172,7 +172,11 @@ def download_and_parse_sheet():
             print(f"   ⚠️ 오늘_신규추가 탭 날짜 동기화 실패 (건너뜀): {e}")
 
         # 1. 행안부_공공서비스 탭 데이터 로드 및 갱신
-        content = download_csv_gspread("행안부_공공서비스")
+        try:
+            content = download_csv_gspread("행안부_공공서비스")
+        except Exception as e:
+            print(f"   ⚠️ gspread 연동 실패({e}), 공개 CSV URL(CSV_EXPORT_URL)로 전환하여 다운로드합니다.")
+            content = download_csv(CSV_EXPORT_URL, "행안부_공공서비스")
         
         print("   🏆 데이터 다운로드 완료! CSV 데이터 파싱 개시...")
         
